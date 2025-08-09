@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test ClearKey JSON</title>
+</head>
+<body>
+  <h1>Test de carga de claves ClearKey</h1>
+  <pre id="output">Cargando...</pre>
+
+  <script>
+    fetch('./hbohd.json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById('output').textContent = 'Error al cargar JSON: ' + err;
+      });
+  </script>
+</body>
+</html>
